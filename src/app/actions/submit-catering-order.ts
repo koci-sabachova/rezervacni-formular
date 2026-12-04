@@ -62,10 +62,10 @@ export async function submitCateringOrder(
     audience: "operator",
     subject: tActions("cateringOrderSubjectOperator", {
       amount: pricedCatering.total.toLocaleString("en-US"),
-      name: data.name,
+      name: data.name ?? "",
     }),
     react: CateringOrderOperatorEmail({ data, pricedCatering, locale }),
-    replyTo: data.email,
+    replyTo: data.email ?? undefined,
   });
 
   if (!operatorRes.ok) {
@@ -76,7 +76,7 @@ export async function submitCateringOrder(
   // Customer auto-reply — non-fatal if it fails
   const customerRes = await sendEmail({
     audience: "customer",
-    to: data.email,
+    to: data.email ?? "",
     subject: tActions("cateringOrderSubjectCustomer"),
     react: CateringOrderCustomerEmail({ data, pricedCatering, locale }),
   });

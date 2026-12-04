@@ -42,7 +42,7 @@ export function CateringOrderCustomerEmail({
   const t = (path: string, vars?: Record<string, string | number>) =>
     emailMsg(locale, path, vars);
 
-  const firstName = data.name.trim().split(" ")[0];
+  const firstName = (data.name ?? "").trim().split(" ")[0];
 
   return (
     <Html lang={locale}>
