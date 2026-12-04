@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const CATERING_CATEGORIES = [
+  "teple",
   "slane_hlavni",
   "salaty",
   "mezze",
@@ -11,6 +12,7 @@ export const CATERING_CATEGORIES = [
   "kuchyne",
   "predkrmy",
   "bufet",
+  "vecere",
   "dezerty",
 ] as const;
 
@@ -21,6 +23,7 @@ export const CATERING_TAGS = ["vegan", "veggie", "palive", "bezlepek"] as const;
 export type CateringTag = (typeof CATERING_TAGS)[number];
 
 export const CATEGORY_LABELS: Record<CateringCategory, string> = {
+  teple: "Hot dishes",
   slane_hlavni: "Sharing platters not on our regular menu",
   mezze: "Popular staples of our caterings, also always on our dinner menu",
   kanapky: "Canapés and small bites",
@@ -31,6 +34,7 @@ export const CATEGORY_LABELS: Record<CateringCategory, string> = {
   kuchyne: "Kitchen",
   predkrmy: "Vánoční catering — studené předkrmy",
   bufet: "Vánoční catering — bufet",
+  vecere: "Evening menu",
   dezerty: "Vánoční catering — dezerty",
 };
 

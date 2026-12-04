@@ -23,15 +23,18 @@ const defaultMsgs: CateringOrderValidationMessages = {
 export type CateringOrderSchemaOptions = {
   requirePhone?: boolean;
   requireEmail?: boolean;
+  requireName?: boolean;
 };
 
 export function createCateringOrderSchema(
   msgs: CateringOrderValidationMessages = defaultMsgs,
-  { requirePhone = true, requireEmail = true }: CateringOrderSchemaOptions = {},
+  { requirePhone = true, requireEmail = true, requireName = true }: CateringOrderSchemaOptions = {},
 ) {
   return z
     .object({
-      name: z.string().trim().min(2, msgs.name).max(120),
+      name: requireName
+        ? z.string().trim().min(2, msgs.name).max(120)
+        : z.string().trim().optional().or(z.literal("")),
       phone: requirePhone
         ? z
             .string()

@@ -100,6 +100,7 @@
     "submit": "Otevřít e-mail s objednávkou",
     "formErrorTitle": "Zkontrolujte prosím zvýrazněná pole ve formuláři výše.",
     "mailSubject": "Objednávka cateringu · {amount} Kč · {name}",
+    "mailSubjectAnonymous": "Objednávka cateringu · {amount} Kč",
     "mailContactLabel": "Kontakt",
     "mailEventDateLabel": "Termín akce",
     "mailOrderLabel": "Objednávka",
@@ -267,7 +268,9 @@
       "kuchyne": "Kuchyně",
       "predkrmy": "Studené předkrmy",
       "bufet": "Bufet",
-      "dezerty": "Dezerty"
+      "teple": "Teplé",
+      "dezerty": "Dezerty",
+      "vecere": "Aktuální večeřní menu"
     },
     "cateringTags": {
       "vegan": "vegan",
@@ -484,6 +487,14 @@
     "app-hummus": "Hummus ze žlutého hrachu",
     "app-babaganoush": "Baba ganoush",
     "app-muhammara": "Muhammara",
-    "app-olivy": "Nakládané olivy & sušená rajčata s focacciou"
+    "app-olivy": "Nakládané olivy & sušená rajčata s focacciou",
+    "app-krokety": "Krokety s trhaným vepřovým a cheddarem, slaninový jam, jalapeño relish & BBQ majonéza",
+    "app-stripsy": "Smažené kuřecí stripsy, sushi rýže, mrkev, okurka, červené zelí, edamame, sezam, koriandr & arašídová omáčka",
+    "app-langos": "Langoš se šlehanou brynzou, nakládaný lilek s chilli papričkami, smažená cibulka, pažitka & tymiánový med",
+    "app-mezze-falafel": "Mezze talíř s falafelem",
+    "app-mezze-halloumi": "Mezze talíř s grilovaným halloumi",
+    "app-mezze-merguez": "Mezze talíř s klobáskami merguez",
+    "app-mousse": "Čokoládový mousse s mangem",
+    "app-tapioka": "Kokosový tapiokový puding s mangem"
   }
 }
