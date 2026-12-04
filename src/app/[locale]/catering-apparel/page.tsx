@@ -47,6 +47,7 @@ export default async function CateringApparelPage({
         showPhone={false}
         showEmail={false}
         showEventDate={false}
+        categoryNotes={{ dezerty: "Vyberte si prosím jeden ze dvou." }}
       />
     </main>
   );

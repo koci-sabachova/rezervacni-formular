@@ -10,7 +10,7 @@ import {
   type CateringOrderValidationMessages,
 } from "@/lib/schemas/catering-order";
 import type { CateringMenu } from "@/lib/sheets/fetch";
-import type { CateringPick } from "@/lib/schemas/catering";
+import type { CateringPick, CateringCategory } from "@/lib/schemas/catering";
 import { CateringBuilder, StickyCateringTotal, CateringOrderSummary } from "./CateringBuilder";
 import { priceCatering, kitchenLineLabel } from "@/lib/catering/calculate";
 
@@ -37,6 +37,7 @@ export function CateringOrderForm({
   showPhone = true,
   showEmail = true,
   showEventDate = true,
+  categoryNotes,
 }: {
   menu: CateringMenu;
   /** Pre-fills quantities, e.g. for an already-agreed private order. */
@@ -48,6 +49,8 @@ export function CateringOrderForm({
   showPhone?: boolean;
   showEmail?: boolean;
   showEventDate?: boolean;
+  /** Optional per-category subtitle notes shown below the category heading. */
+  categoryNotes?: Partial<Record<CateringCategory, string>>;
 }) {
   const DEFAULT_VALUES: CateringOrderInput = {
     ...BASE_DEFAULT_VALUES,
@@ -169,7 +172,7 @@ export function CateringOrderForm({
           ) : (
             <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
               <div>
-                <CateringBuilder menu={menu.items} />
+                <CateringBuilder menu={menu.items} categoryNotes={categoryNotes} />
                 {errors.catering && (
                   <p ref={cateringErrorRef} className="field-error">
                     {errors.catering.message as string}
