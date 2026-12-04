@@ -4,7 +4,7 @@ export const cateringApparelMenu: CateringItem[] = [
   // ── Mísy & předkrmy ──────────────────────────────────────────────
   {
     id: "app-misa-syry",
-    kategorie: "misy",
+    kategorie: "predkrmy",
     nazev: "Mísa evropských sýrů a hroznové víno",
     jednotka: "800 g",
     cena: 1500,
@@ -62,7 +62,7 @@ export const cateringApparelMenu: CateringItem[] = [
   // ── Hlavní & bufet ───────────────────────────────────────────────
   {
     id: "app-quesadilla",
-    kategorie: "bufet",
+    kategorie: "teple",
     nazev: "Quesadilla s pastou z černých fazolí, rajčaty, koriandrem, cheddarem a guacamole",
     jednotka: "porce",
     cena: 170,
@@ -72,7 +72,7 @@ export const cateringApparelMenu: CateringItem[] = [
   },
   {
     id: "app-burger",
-    kategorie: "bufet",
+    kategorie: "teple",
     nazev: "Burger s trhaným vepřovým, cheddarem a BBQ mayo",
     jednotka: "1 ks",
     cena: 165,
@@ -81,7 +81,7 @@ export const cateringApparelMenu: CateringItem[] = [
   },
   {
     id: "app-arancini",
-    kategorie: "bufet",
+    kategorie: "teple",
     nazev: "Arancini – smažené rýžové kuličky plněné sýrem Provolone",
     jednotka: "2 ks",
     cena: 30,
@@ -139,6 +139,78 @@ export const cateringApparelMenu: CateringItem[] = [
     nazev: "Nakládané olivy & sušená rajčata s focacciou",
     jednotka: "porce",
     cena: 135,
+    tagy: ["vegan"],
+    aktivni: true,
+  },
+
+  // ── Aktuální večeřní menu ────────────────────────────────────────
+  {
+    id: "app-krokety",
+    kategorie: "vecere",
+    nazev: "Krokety s trhaným vepřovým a cheddarem, slaninový jam, jalapeño relish & BBQ majonéza",
+    jednotka: "1 ks",
+    cena: 245,
+    aktivni: true,
+  },
+  {
+    id: "app-stripsy",
+    kategorie: "vecere",
+    nazev: "Smažené kuřecí stripsy, sushi rýže, mrkev, okurka, červené zelí, edamame, sezam, koriandr & arašídová omáčka",
+    jednotka: "porce",
+    cena: 245,
+    aktivni: true,
+  },
+  {
+    id: "app-langos",
+    kategorie: "vecere",
+    nazev: "Langoš se šlehanou brynzou, nakládaný lilek s chilli papričkami, smažená cibulka, pažitka & tymiánový med",
+    jednotka: "1 ks",
+    cena: 245,
+    tagy: ["veggie"],
+    aktivni: true,
+  },
+  {
+    id: "app-mezze-falafel",
+    kategorie: "vecere",
+    nazev: "Mezze talíř s falafelem — baba ganoush, hummus ze žlutého hrachu, muhammara z vlašských ořechů, nakládaná zelenina, olivy, dukkah, granátové jablko, bylinky & focaccia",
+    jednotka: "talíř",
+    cena: 255,
+    tagy: ["vegan"],
+    aktivni: true,
+  },
+  {
+    id: "app-mezze-halloumi",
+    kategorie: "vecere",
+    nazev: "Mezze talíř s grilovaným halloumi — baba ganoush, hummus ze žlutého hrachu, muhammara z vlašských ořechů, nakládaná zelenina, olivy, dukkah, granátové jablko, bylinky & focaccia",
+    jednotka: "talíř",
+    cena: 265,
+    tagy: ["veggie"],
+    aktivni: true,
+  },
+  {
+    id: "app-mezze-merguez",
+    kategorie: "vecere",
+    nazev: "Mezze talíř s klobáskami merguez — baba ganoush, hummus ze žlutého hrachu, muhammara z vlašských ořechů, nakládaná zelenina, olivy, dukkah, granátové jablko, bylinky & focaccia",
+    jednotka: "talíř",
+    cena: 275,
+    aktivni: true,
+  },
+
+  // ── Dezerty ──────────────────────────────────────────────────────
+  {
+    id: "app-mousse",
+    kategorie: "dezerty",
+    nazev: "Čokoládový mousse s mangem",
+    jednotka: "1 ks",
+    cena: 95,
+    aktivni: true,
+  },
+  {
+    id: "app-tapioka",
+    kategorie: "dezerty",
+    nazev: "Kokosový tapiokový puding s mangem",
+    jednotka: "1 ks",
+    cena: 85,
     tagy: ["vegan"],
     aktivni: true,
   },

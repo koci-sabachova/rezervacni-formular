@@ -33,6 +33,7 @@ export function CateringOrderForm({
   menu,
   defaultCatering,
   draftKey = DEFAULT_DRAFT_KEY,
+  showName = true,
   showPhone = true,
   showEmail = true,
   showEventDate = true,
@@ -43,6 +44,7 @@ export function CateringOrderForm({
   /** Keep distinct per menu so drafts don't leak between pages sharing this form. */
   draftKey?: string;
   /** Hide fields that don't apply, e.g. a private order for a contact already known. */
+  showName?: boolean;
   showPhone?: boolean;
   showEmail?: boolean;
   showEventDate?: boolean;
@@ -72,7 +74,7 @@ export function CateringOrderForm({
   );
 
   const schema = useMemo(
-    () => createCateringOrderSchema(validationMsgs, { requirePhone: showPhone, requireEmail: showEmail }),
+    () => createCateringOrderSchema(validationMsgs, { requirePhone: showPhone, requireEmail: showEmail, requireName: showName }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [validationMsgs],
   );
@@ -116,10 +118,9 @@ export function CateringOrderForm({
   // mail client, addressed to us. Nothing is sent to our server at all.
   function onSubmit(values: CateringOrderInput) {
     const priced = priceCatering(values.catering ?? [], menu.items);
-    const subject = t("mailSubject", {
-      amount: priced.total.toLocaleString("en-US"),
-      name: values.name,
-    });
+    const subject = values.name
+      ? t("mailSubject", { amount: priced.total.toLocaleString("en-US"), name: values.name })
+      : t("mailSubjectAnonymous", { amount: priced.total.toLocaleString("en-US") });
     const contactParts = [values.name, values.phone, values.email].filter(Boolean);
     const bodyLines = [
       `${t("mailContactLabel")}: ${contactParts.join(", ")}`,
@@ -185,26 +186,32 @@ export function CateringOrderForm({
           )}
 
           <div className="space-y-5 border-t border-[var(--color-border)] pt-6">
-            <h2 className="text-lg font-medium text-[var(--color-text)]">{t("contactTitle")}</h2>
+            {(showName || showPhone || showEmail || showEventDate) && (
+              <h2 className="text-lg font-medium text-[var(--color-text)]">{t("contactTitle")}</h2>
+            )}
 
-            <div className={showPhone ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
-              <div>
-                <label htmlFor="name" className="field-label">
-                  {t("name")} <span className="text-[var(--color-accent-soft)]">*</span>
-                </label>
-                <input id="name" type="text" autoComplete="name" className="input-base" {...register("name")} />
-                {errors.name && <p className="field-error">{errors.name.message as string}</p>}
+            {(showName || showPhone) && (
+              <div className={showName && showPhone ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
+                {showName && (
+                  <div>
+                    <label htmlFor="name" className="field-label">
+                      {t("name")} <span className="text-[var(--color-accent-soft)]">*</span>
+                    </label>
+                    <input id="name" type="text" autoComplete="name" className="input-base" {...register("name")} />
+                    {errors.name && <p className="field-error">{errors.name.message as string}</p>}
+                  </div>
+                )}
+                {showPhone && (
+                  <div>
+                    <label htmlFor="phone" className="field-label">
+                      {t("phone")} <span className="text-[var(--color-accent-soft)]">*</span>
+                    </label>
+                    <input id="phone" type="tel" autoComplete="tel" placeholder="+420 777 123 456" className="input-base" {...register("phone")} />
+                    {errors.phone && <p className="field-error">{errors.phone.message as string}</p>}
+                  </div>
+                )}
               </div>
-              {showPhone && (
-                <div>
-                  <label htmlFor="phone" className="field-label">
-                    {t("phone")} <span className="text-[var(--color-accent-soft)]">*</span>
-                  </label>
-                  <input id="phone" type="tel" autoComplete="tel" placeholder="+420 777 123 456" className="input-base" {...register("phone")} />
-                  {errors.phone && <p className="field-error">{errors.phone.message as string}</p>}
-                </div>
-              )}
-            </div>
+            )}
 
             {showEmail && (
               <div>

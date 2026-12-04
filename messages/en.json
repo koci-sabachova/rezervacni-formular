@@ -100,6 +100,7 @@
     "submit": "Open email with order",
     "formErrorTitle": "Please check the highlighted fields in the form above.",
     "mailSubject": "Catering order · {amount} Kč · {name}",
+    "mailSubjectAnonymous": "Catering order · {amount} Kč",
     "mailContactLabel": "Contact",
     "mailEventDateLabel": "Event date",
     "mailOrderLabel": "Order",
@@ -257,6 +258,7 @@
       "jine": "Other"
     },
     "categories": {
+      "teple": "Hot dishes",
       "slane_hlavni": "Sharing platters not on our regular menu",
       "mezze": "Popular staples of our caterings, also always on our dinner menu",
       "kanapky": "Canapés and small bites",
@@ -264,7 +266,8 @@
       "mala_jidla": "Small dishes from our all-day menu",
       "salaty": "Salads",
       "dort": "Cake",
-      "kuchyne": "Kitchen"
+      "kuchyne": "Kitchen",
+      "vecere": "Current dinner menu"
     },
     "cateringTags": {
       "vegan": "vegan",
@@ -410,6 +413,14 @@
     "kan-pizza-snek": "Ham and cheese pizza scrolls",
     "mis-syry": "European cheese board with grapes",
     "mis-uzeniny": "Charcuterie board, pickled vegetables & wholegrain mustard",
-    "dort-12": "Birthday cake"
+    "dort-12": "Birthday cake",
+    "app-krokety": "Croquettes with pulled pork and cheddar, bacon jam, jalapeño relish & BBQ mayo",
+    "app-stripsy": "Fried chicken strips, sushi rice, carrot, cucumber, red cabbage, edamame, sesame, coriander & peanut sauce",
+    "app-langos": "Lángos with whipped sheep cheese, pickled aubergine with chilli, fried onion, chives & thyme honey",
+    "app-mezze-falafel": "Mezze plate with falafel",
+    "app-mezze-halloumi": "Mezze plate with grilled halloumi",
+    "app-mezze-merguez": "Mezze plate with merguez sausages",
+    "app-mousse": "Chocolate mousse with mango",
+    "app-tapioka": "Coconut tapioca pudding with mango"
   }
 }
