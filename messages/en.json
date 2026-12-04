@@ -269,7 +269,8 @@
     "cateringTags": {
       "vegan": "vegan",
       "veggie": "veggie",
-      "palive": "spicy"
+      "palive": "spicy",
+      "bezlepek": "gluten-free"
     }
   },
   "validation": {
