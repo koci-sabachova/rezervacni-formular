@@ -16,7 +16,7 @@ export const CATERING_CATEGORIES = [
 
 export type CateringCategory = (typeof CATERING_CATEGORIES)[number];
 
-export const CATERING_TAGS = ["vegan", "veggie", "palive"] as const;
+export const CATERING_TAGS = ["vegan", "veggie", "palive", "bezlepek"] as const;
 
 export type CateringTag = (typeof CATERING_TAGS)[number];
 

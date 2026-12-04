@@ -272,7 +272,8 @@
     "cateringTags": {
       "vegan": "vegan",
       "veggie": "veggie",
-      "palive": "pálivé"
+      "palive": "pálivé",
+      "bezlepek": "bezlepek"
     }
   },
   "validation": {
@@ -470,6 +471,19 @@
     "van-panna-cotta": "Panna cotta",
     "van-cheesecake": "Cheesecake",
     "van-brownie-maliny": "Brownie s malinami",
-    "van-susenka-cokolada": "Sušenka s bílou čokoládou a sušeným banánem"
+    "van-susenka-cokolada": "Sušenka s bílou čokoládou a sušeným banánem",
+    "app-misa-syry": "Mísa evropských sýrů a hroznové víno",
+    "app-tatarak": "Hovězí tatarák & topinky z kváskového chleba",
+    "app-bezlepek-chleba": "Bezlepkový chléb",
+    "app-sendvic-bucek": "Mini sendvič s pomalu pečeným bůčkem, škvarky, ementálem, kyselou okurkou, smaženou cibulkou & křenovou majonézou",
+    "app-sendvic-kure": "Mini sendvič s kuřecím prsem, bylinkovo-citronovou mayo, slaninou, paprikou a sýrem",
+    "app-sendvic-mozzarella": "Mini sendvič mozzarella, čerstvá rajčata, bazalkové pesto, čerstvá bazalka, balzamiková redukce",
+    "app-quesadilla": "Quesadilla s pastou z černých fazolí, rajčaty, koriandrem, cheddarem a guacamole",
+    "app-burger": "Burger s trhaným vepřovým, cheddarem a BBQ mayo",
+    "app-arancini": "Arancini – smažené rýžové kuličky plněné sýrem Provolone",
+    "app-hummus": "Hummus ze žlutého hrachu",
+    "app-babaganoush": "Baba ganoush",
+    "app-muhammara": "Muhammara",
+    "app-olivy": "Nakládané olivy & sušená rajčata s focacciou"
   }
 }
