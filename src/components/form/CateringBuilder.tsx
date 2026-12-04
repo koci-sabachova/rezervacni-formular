@@ -16,6 +16,7 @@ import { translateVariant, translateUnit } from "@/lib/catering/variant-labels";
 
 type Props = {
   menu: CateringItem[];
+  categoryNotes?: Partial<Record<CateringCategory, string>>;
 };
 
 // Works with any form that has a `catering: CateringPick[]` field — the
@@ -23,7 +24,7 @@ type Props = {
 // Typed against the permissive FieldValues bag rather than a specific form
 // shape (react-hook-form's Path<T> can't be resolved for a form type the
 // component doesn't know ahead of time); values are cast at the edges.
-export function CateringBuilder({ menu }: Props) {
+export function CateringBuilder({ menu, categoryNotes }: Props) {
   const { watch, setValue } = useFormContext<FieldValues>();
   const t = useTranslations("catering");
   const tSchemas = useTranslations("schemas.categories");
@@ -74,7 +75,10 @@ export function CateringBuilder({ menu }: Props) {
         if (!items || items.length === 0) return null;
         return (
           <section key={cat}>
-            <h3 className="mb-3 eyebrow !text-[11px]">{tSchemas(cat)}</h3>
+            <h3 className="mb-1 eyebrow !text-[11px]">{tSchemas(cat)}</h3>
+            {categoryNotes?.[cat] && (
+              <p className="mb-3 text-xs text-[var(--color-text-subtle)]">{categoryNotes[cat]}</p>
+            )}
             <div>
               {items.map((item) => (
                 <CateringItemRow
