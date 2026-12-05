@@ -32,6 +32,7 @@ const BASE_DEFAULT_VALUES: CateringOrderInput = {
 export function CateringOrderForm({
   menu,
   defaultCatering,
+  defaultNote,
   draftKey = DEFAULT_DRAFT_KEY,
   showName = true,
   showPhone = true,
@@ -42,6 +43,8 @@ export function CateringOrderForm({
   menu: CateringMenu;
   /** Pre-fills quantities, e.g. for an already-agreed private order. */
   defaultCatering?: CateringPick[];
+  /** Pre-fills the note field. */
+  defaultNote?: string;
   /** Keep distinct per menu so drafts don't leak between pages sharing this form. */
   draftKey?: string;
   /** Hide fields that don't apply, e.g. a private order for a contact already known. */
@@ -55,6 +58,7 @@ export function CateringOrderForm({
   const DEFAULT_VALUES: CateringOrderInput = {
     ...BASE_DEFAULT_VALUES,
     catering: defaultCatering ?? [],
+    note: defaultNote ?? "",
   };
   const locale = useLocale();
   const t = useTranslations("cateringOrderForm");
