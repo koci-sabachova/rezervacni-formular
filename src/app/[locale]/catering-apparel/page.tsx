@@ -47,6 +47,7 @@ export default async function CateringApparelPage({
         showPhone={false}
         showEmail={false}
         showEventDate={false}
+        defaultNote="Počítáme s tím, že jídlo vydáváme ideálně v 17:30"
         categoryNotes={{ dezerty: "Vyberte si prosím jeden ze dvou." }}
       />
     </main>
